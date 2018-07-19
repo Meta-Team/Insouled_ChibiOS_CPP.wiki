@@ -1,3 +1,12 @@
+本文将介绍CLion的基础配置，实现在CLion内编译、上传程序。
+
+* OS: MacOS 10.13
+* IDE: CLion 2018.1
+* 测试工程: Insoulded\_ChibiOS\_CPP - RM_Board
+* 测试环境：
+    * RM开发板2017
+    * ST-Link v2
+
 # CMake、Make和CLion的协作
 
 ## CLion和CMake
@@ -25,7 +34,7 @@ CLion会解析CMake的配置（CMakeLists.txt等），这些配置会影响CLion
 
 既然CMake不参与实际的编译过程，为何我们还要如此大费周章地配置CMake呢？正如之前所说，CLion的正常工作依赖于CMake的配置，如果没有配置CMake，CLion的自动补全、错误检查、代码重构、跳转等功能便不能正常使用，那我们选用CLion作为开发平台也就没有意义了。体验过CLion强大的功能之后，你会觉得这些努力都是值得的(≧▽≦)
 
-**但请注意，这里配置的CMake都是“货真价实”的，只是在我们这个工程中并没有用到它编译的功能。如果配上一个合适的CMakeLists.txt，是可以通过CMake编译的。**
+**但请注意，这里配置的CMake都是“货真价实”的，即工具链是配置到位的，只是在我们这个工程中并没有用到它编译的功能。如果使用一个合适的CMakeLists.txt，是可以通过CMake进行交叉编译的。**
 
 # Toolchain 工具链
 工具链，就是一整套工具，形成从编译、链接、调试等一套完整的流程。这个工程使用arm-none-eabi工具链。
@@ -89,8 +98,8 @@ brew install openocd
 
 ## 编辑CLion Configurations
 
-###1. 从CLion右上角Target的下拉菜单中选择Edit Configuration.
-###2. 选中ch.elf，改名为ST-Link，Excuteable中选中`config/openocd_write.sh`
+### 1. 从CLion右上角Target的下拉菜单中选择Edit Configuration.
+### 2. 选中ch.elf，改名为ST-Link，Excuteable中选中`config/openocd_write.sh`
 
 ![IMAGE](resources/E7167D930C8B68C1CC68857359E4120E.jpg)
 
@@ -104,11 +113,11 @@ brew install openocd
 
 如果上传失败，将是这样的：
 
-![IMAGE](resources/2AE7AE66C4A871E621112D00D75BE7D0.jpg =1104x538)
+![IMAGE](resources/2AE7AE66C4A871E621112D00D75BE7D0.jpg)
 
 此时需要检查开发版是否有供电、接线是否正常。
 
 另一个target——clean_make则是调用make的clean命令，清理编译产生的文件。
 
 # 让我们做个比较
-操作完以上的配置工作后，我们能够通过CLion**一键**编译程序、**一键**烧录程序，并使用CLion**内置**的调试窗口显示信息，之后还将实现IDE内的调试功能。相比起来，如果我们使用另外一套方案，例如：VSCode写代码+Keil编译+FlyMCU烧录，则每次上传程序所需要做的步骤将会多很多。你或许会觉得没什么，但当你需要频繁写入程序（例如调参）时，你就会体会到有一套得心应手的工具是多么重要了。
+操作完以上的配置工作后，我们能够通过CLion**一键**编译程序、**一键**烧录程序，并使用CLion**内置**的调试窗口显示信息，而之后还将实现IDE内的调试功能。相比起来，如果我们使用另外一套方案，例如：VSCode写代码+Keil编译+FlyMCU烧录，则每次上传程序所需要做的步骤将会多很多。你或许会觉得没什么，但当你需要频繁写入程序（例如调参）时，你就会体会到有一套得心应手的工具是多么重要了。
